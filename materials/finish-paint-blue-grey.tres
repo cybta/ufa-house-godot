@@ -1,0 +1,6 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[resource]
+resource_name = "finish-paint-blue-grey"
+albedo_color = Color(0.59607846, 0.6509804, 0.6901961, 1)
+roughness = 0.9

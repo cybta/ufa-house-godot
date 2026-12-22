@@ -1,0 +1,210 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://materials/hall_walnut.tres" id="wood"]
+
+[sub_resource type="StandardMaterial3D" id="Bronze"]
+albedo_color = Color(0.39, 0.285, 0.17, 1)
+metallic = 0.78
+roughness = 0.34
+
+[sub_resource type="StandardMaterial3D" id="Diffuser"]
+albedo_color = Color(0.91, 0.835, 0.68, 1)
+emission_enabled = true
+emission = Color(1, 0.71, 0.36, 1)
+
+[sub_resource type="CylinderMesh" id="Plate"]
+material = ExtResource("wood")
+top_radius = 0.083
+bottom_radius = 0.083
+height = 0.022
+radial_segments = 48
+
+[sub_resource type="CylinderMesh" id="Stem"]
+material = SubResource("Bronze")
+top_radius = 0.017
+bottom_radius = 0.017
+height = 0.066
+radial_segments = 48
+
+[sub_resource type="CylinderMesh" id="Barrel"]
+material = ExtResource("wood")
+top_radius = 0.042
+bottom_radius = 0.042
+height = 0.464
+radial_segments = 48
+
+[sub_resource type="CylinderMesh" id="Lip"]
+material = SubResource("Bronze")
+top_radius = 0.041
+bottom_radius = 0.041
+height = 0.006
+radial_segments = 48
+
+[sub_resource type="CylinderMesh" id="Lens"]
+material = SubResource("Diffuser")
+top_radius = 0.032
+bottom_radius = 0.032
+height = 0.002
+radial_segments = 48
+
+[sub_resource type="BoxMesh" id="Hood"]
+material = SubResource("Bronze")
+size = Vector3(0.096, 0.066, 0.012)
+
+[sub_resource type="BoxMesh" id="Slit"]
+material = SubResource("Diffuser")
+size = Vector3(0.072, 0.014, 0.004)
+
+[node name="StairLights" type="Node3D"]
+
+[node name="Left" type="Node3D" parent="."]
+position = Vector3(-10.85, 3.64, 5.65)
+rotation = Vector3(0, 1.5707963, 0)
+
+[node name="Plate" type="MeshInstance3D" parent="Left"]
+position = Vector3(0, 0, 0.011)
+rotation = Vector3(1.5707963, 0, 0)
+mesh = SubResource("Plate")
+
+[node name="Stem" type="MeshInstance3D" parent="Left"]
+position = Vector3(0, 0, 0.053)
+rotation = Vector3(1.5707963, 0, 0)
+mesh = SubResource("Stem")
+
+[node name="Barrel" type="MeshInstance3D" parent="Left"]
+position = Vector3(0, 0, 0.115)
+mesh = SubResource("Barrel")
+
+[node name="Lip" type="MeshInstance3D" parent="Left"]
+position = Vector3(0, 0.235, 0.115)
+mesh = SubResource("Lip")
+
+[node name="LipBottom" type="MeshInstance3D" parent="Left"]
+position = Vector3(0, -0.235, 0.115)
+mesh = SubResource("Lip")
+
+[node name="Lens" type="MeshInstance3D" parent="Left"]
+position = Vector3(0, 0.239, 0.115)
+mesh = SubResource("Lens")
+
+[node name="LensBottom" type="MeshInstance3D" parent="Left"]
+position = Vector3(0, -0.239, 0.115)
+mesh = SubResource("Lens")
+
+[node name="Up" type="SpotLight3D" parent="Left"]
+position = Vector3(0, 0.242, 0.115)
+rotation = Vector3(1.48, 0, 0)
+light_color = Color(1, 0.804, 0.56, 1)
+light_energy = 2.4
+spot_range = 1.85
+spot_angle = 38.0
+spot_angle_attenuation = 0.75
+
+[node name="Down" type="SpotLight3D" parent="Left"]
+position = Vector3(0, -0.242, 0.115)
+rotation = Vector3(-1.48, 0, 0)
+light_color = Color(1, 0.804, 0.56, 1)
+light_energy = 2.4
+spot_range = 1.85
+spot_angle = 38.0
+spot_angle_attenuation = 0.75
+
+[node name="Right" type="Node3D" parent="."]
+position = Vector3(-10.85, 3.64, 4.35)
+rotation = Vector3(0, 1.5707963, 0)
+
+[node name="Plate" type="MeshInstance3D" parent="Right"]
+position = Vector3(0, 0, 0.011)
+rotation = Vector3(1.5707963, 0, 0)
+mesh = SubResource("Plate")
+
+[node name="Stem" type="MeshInstance3D" parent="Right"]
+position = Vector3(0, 0, 0.053)
+rotation = Vector3(1.5707963, 0, 0)
+mesh = SubResource("Stem")
+
+[node name="Barrel" type="MeshInstance3D" parent="Right"]
+position = Vector3(0, 0, 0.115)
+mesh = SubResource("Barrel")
+
+[node name="Lip" type="MeshInstance3D" parent="Right"]
+position = Vector3(0, 0.235, 0.115)
+mesh = SubResource("Lip")
+
+[node name="LipBottom" type="MeshInstance3D" parent="Right"]
+position = Vector3(0, -0.235, 0.115)
+mesh = SubResource("Lip")
+
+[node name="Lens" type="MeshInstance3D" parent="Right"]
+position = Vector3(0, 0.239, 0.115)
+mesh = SubResource("Lens")
+
+[node name="LensBottom" type="MeshInstance3D" parent="Right"]
+position = Vector3(0, -0.239, 0.115)
+mesh = SubResource("Lens")
+
+[node name="Up" type="SpotLight3D" parent="Right"]
+position = Vector3(0, 0.242, 0.115)
+rotation = Vector3(1.48, 0, 0)
+light_color = Color(1, 0.804, 0.56, 1)
+light_energy = 2.4
+spot_range = 1.85
+spot_angle = 38.0
+spot_angle_attenuation = 0.75
+
+[node name="Down" type="SpotLight3D" parent="Right"]
+position = Vector3(0, -0.242, 0.115)
+rotation = Vector3(-1.48, 0, 0)
+light_color = Color(1, 0.804, 0.56, 1)
+light_energy = 2.4
+spot_range = 1.85
+spot_angle = 38.0
+spot_angle_attenuation = 0.75
+
+[node name="First" type="MeshInstance3D" parent="."]
+position = Vector3(-8.665, 1.005, 4.107)
+mesh = SubResource("Hood")
+
+[node name="Slot" type="MeshInstance3D" parent="First"]
+position = Vector3(0, -0.01, 0.007)
+mesh = SubResource("Slit")
+
+[node name="Wash" type="SpotLight3D" parent="First"]
+position = Vector3(0, -0.018, 0.017)
+rotation = Vector3(-2.16, 0, 0)
+light_color = Color(1, 0.804, 0.56, 1)
+light_energy = 1.65
+spot_range = 0.65
+spot_angle = 58.0
+
+[node name="Third" type="MeshInstance3D" parent="."]
+position = Vector3(-9.123, 1.431, 4.107)
+mesh = SubResource("Hood")
+
+[node name="Slot" type="MeshInstance3D" parent="Third"]
+position = Vector3(0, -0.01, 0.007)
+mesh = SubResource("Slit")
+
+[node name="Wash" type="SpotLight3D" parent="Third"]
+position = Vector3(0, -0.018, 0.017)
+rotation = Vector3(-2.16, 0, 0)
+light_color = Color(1, 0.804, 0.56, 1)
+light_energy = 1.65
+spot_range = 0.65
+spot_angle = 58.0
+
+[node name="Fifth" type="MeshInstance3D" parent="."]
+position = Vector3(-9.581, 1.857, 4.107)
+mesh = SubResource("Hood")
+
+[node name="Slot" type="MeshInstance3D" parent="Fifth"]
+position = Vector3(0, -0.01, 0.007)
+mesh = SubResource("Slit")
+
+[node name="Wash" type="SpotLight3D" parent="Fifth"]
+position = Vector3(0, -0.018, 0.017)
+rotation = Vector3(-2.16, 0, 0)
+light_color = Color(1, 0.804, 0.56, 1)
+light_energy = 1.65
+spot_range = 0.65
+spot_angle = 58.0

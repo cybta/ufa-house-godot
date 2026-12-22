@@ -1,0 +1,37 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/utility_equipment.gd" id="equipment"]
+[ext_resource type="Script" path="res://scripts/curtain.gd" id="curtain"]
+[ext_resource type="Material" path="res://materials/hall_walnut.tres" id="wood"]
+
+[sub_resource type="BoxMesh" id="Track"]
+size = Vector3(0.106, 0.083, 0.9)
+material = ExtResource("wood")
+
+[sub_resource type="BoxShape3D" id="Cloth"]
+size = Vector3(0.05, 1.29, 0.89)
+
+[node name="Understairs" type="Node3D"]
+
+[node name="Equipment" type="MeshInstance3D" parent="."]
+position = Vector3(-10.85, 0.6, 5.9)
+rotation = Vector3(0, 1.5707963, 0)
+script = ExtResource("equipment")
+
+[node name="Track" type="MeshInstance3D" parent="."]
+position = Vector3(-9.43, 1.925, 5.45)
+rotation = Vector3(0, 0, 0.752)
+mesh = SubResource("Track")
+
+[node name="Curtain" type="Node3D" parent="."]
+position = Vector3(-9.43, 0.618, 5.899)
+script = ExtResource("curtain")
+
+[node name="Fabric" type="MeshInstance3D" parent="Curtain"]
+
+[node name="Body" type="AnimatableBody3D" parent="Curtain"]
+sync_to_physics = false
+
+[node name="Shape" type="CollisionShape3D" parent="Curtain/Body"]
+position = Vector3(0, 0.645, -0.445)
+shape = SubResource("Cloth")

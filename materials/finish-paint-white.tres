@@ -1,0 +1,6 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[resource]
+resource_name = "finish-paint-white"
+albedo_color = Color(0.9490196, 0.9411765, 0.92156863, 1)
+roughness = 0.92

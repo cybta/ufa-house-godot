@@ -1,0 +1,6 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[resource]
+resource_name = "finish-paint-terracotta"
+albedo_color = Color(0.7490196, 0.47843137, 0.35686275, 1)
+roughness = 0.9

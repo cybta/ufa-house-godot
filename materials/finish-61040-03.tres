@@ -1,0 +1,12 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/wallpaper.gdshader" id="1_k6tna"]
+[ext_resource type="Texture2D" path="res://textures/walls/61040-03-color.jpg" id="2_lnwdg"]
+
+[resource]
+resource_name = "finish-61040-03"
+render_priority = 0
+shader = ExtResource("1_k6tna")
+shader_parameter/albedo_map = ExtResource("2_lnwdg")
+shader_parameter/tile_size = Vector2(0.79499996, 0.48225)
+shader_parameter/roughness = 0.85

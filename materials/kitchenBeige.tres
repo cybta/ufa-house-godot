@@ -1,0 +1,7 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[resource]
+resource_name = "kitchenBeige"
+cull_mode = 2
+albedo_color = Color(1, 0.8784314, 0.7254902, 1)
+roughness = 0.53

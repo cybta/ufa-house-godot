@@ -1,0 +1,6 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[resource]
+resource_name = "finish-paint-charcoal"
+albedo_color = Color(0.29411766, 0.2901961, 0.28235295, 1)
+roughness = 0.88

@@ -1,0 +1,46 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://models/big-room/bedroom-a.glb" id="model"]
+[ext_resource type="Script" path="res://scripts/bedroom_a.gd" id="room"]
+[ext_resource type="Script" path="res://scripts/bedroom_glass.gd" id="glass"]
+
+[ext_resource type="Script" path="res://scripts/wardrobe_slider.gd" id="slider"]
+
+[sub_resource type="BoxShape3D" id="bed"]
+size = Vector3(2.145,0.57,1.7)
+[sub_resource type="BoxShape3D" id="cabinet"]
+size = Vector3(2.35,2.1,0.65)
+[sub_resource type="BoxShape3D" id="media"]
+size = Vector3(0.25,0.58,2)
+[sub_resource type="BoxShape3D" id="drawer"]
+size = Vector3(0.451,0.582,0.4)
+
+[node name="BedroomA" type="Node3D"]
+script = ExtResource("room")
+
+[node name="Interior" parent="." instance=ExtResource("model")]
+
+[node name="Glass" type="MeshInstance3D" parent="."]
+position = Vector3(0,0,3.023)
+rotation = Vector3(0,3.14159265,0)
+script = ExtResource("glass")
+
+[node name="Collision" type="StaticBody3D" parent="."]
+[node name="Bed" type="CollisionShape3D" parent="Collision"]
+shape = SubResource("bed")
+position = Vector3(1.0725,0.285,1.45)
+[node name="Wardrobe" type="Node3D" parent="."]
+script = ExtResource("slider")
+[node name="Body" type="StaticBody3D" parent="Wardrobe"]
+[node name="Cabinet" type="CollisionShape3D" parent="Wardrobe/Body"]
+shape = SubResource("cabinet")
+position = Vector3(1.175,1.05,3.335)
+[node name="Media" type="CollisionShape3D" parent="Collision"]
+shape = SubResource("media")
+position = Vector3(3.755,0.29,1.45)
+[node name="Left" type="CollisionShape3D" parent="Collision"]
+shape = SubResource("drawer")
+position = Vector3(0.2255,0.291,2.53)
+[node name="Right" type="CollisionShape3D" parent="Collision"]
+shape = SubResource("drawer")
+position = Vector3(0.2255,0.291,0.37)

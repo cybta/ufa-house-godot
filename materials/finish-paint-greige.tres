@@ -1,0 +1,6 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[resource]
+resource_name = "finish-paint-greige"
+albedo_color = Color(0.7882353, 0.7372549, 0.6666667, 1)
+roughness = 0.9

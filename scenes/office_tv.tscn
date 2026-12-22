@@ -1,0 +1,71 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://models/office/chair.glb" id="chair"]
+
+[ext_resource type="PackedScene" path="res://models/office/office-tv.glb" id="tv"]
+[ext_resource type="Script" path="res://scripts/mirror.gd" id="reflection"]
+
+[sub_resource type="QuadMesh" id="screen"]
+size = Vector2(0.88552, 0.4981)
+
+[sub_resource type="BoxShape3D" id="panel"]
+size = Vector3(1.85, 1.88, 0.085)
+
+[sub_resource type="BoxShape3D" id="set"]
+size = Vector3(0.901, 0.52, 0.073)
+
+[sub_resource type="BoxShape3D" id="shelf"]
+size = Vector3(0.542, 0.026, 0.176)
+
+[sub_resource type="BoxShape3D" id="displays"]
+size = Vector3(1.47, 0.635, 0.37)
+
+[sub_resource type="BoxShape3D" id="seat"]
+size = Vector3(0.66, 0.69, 0.53)
+
+[sub_resource type="BoxShape3D" id="back"]
+size = Vector3(0.46, 0.66, 0.15)
+
+[node name="OfficeTV" type="Node3D"]
+
+[node name="Chair" parent="." instance=ExtResource("chair")]
+position = Vector3(0, -1.22, 1.96)
+
+[node name="Assembly" parent="." instance=ExtResource("tv")]
+
+[node name="Screen" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.32, 0.1582)
+mesh = SubResource("screen")
+script = ExtResource("reflection")
+reflectance = 0.048
+pixels_per_metre = 400.0
+active_area = AABB(-6.85, 3.58, 5.95, 2.71, 2.83, 2.92)
+
+[node name="Collision" type="StaticBody3D" parent="."]
+[node name="Panel" type="CollisionShape3D" parent="Collision"]
+position = Vector3(-0.345, -0.23, 0.0425)
+shape = SubResource("panel")
+[node name="TV" type="CollisionShape3D" parent="Collision"]
+position = Vector3(0, 0.318, 0.1215)
+shape = SubResource("set")
+[node name="LowerShelf" type="CollisionShape3D" parent="Collision"]
+position = Vector3(-0.925, -0.45, 0.173)
+shape = SubResource("shelf")
+[node name="MiddleShelf" type="CollisionShape3D" parent="Collision"]
+position = Vector3(-0.925, -0.105, 0.173)
+shape = SubResource("shelf")
+[node name="UpperShelf" type="CollisionShape3D" parent="Collision"]
+position = Vector3(-0.925, 0.23, 0.173)
+shape = SubResource("shelf")
+[node name="Displays" type="CollisionShape3D" parent="Collision"]
+position = Vector3(0, -0.2325, 1.135)
+shape = SubResource("displays")
+
+[node name="ChairSeat" type="CollisionShape3D" parent="Collision"]
+position = Vector3(0, -0.875, 1.96)
+shape = SubResource("seat")
+
+[node name="ChairBack" type="CollisionShape3D" parent="Collision"]
+position = Vector3(0, -0.39, 2.19)
+rotation = Vector3(0.2, 0, 0)
+shape = SubResource("back")

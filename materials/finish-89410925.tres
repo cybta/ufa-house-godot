@@ -1,0 +1,14 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/wallpaper.gdshader" id="1_4cqrk"]
+[ext_resource type="Texture2D" path="res://textures/walls/89410925-color.jpg" id="2_p75o5"]
+[ext_resource type="Texture2D" path="res://textures/walls/89410925-normal.jpg" id="3_gwdjv"]
+
+[resource]
+resource_name = "finish-89410925"
+render_priority = 0
+shader = ExtResource("1_4cqrk")
+shader_parameter/albedo_map = ExtResource("2_p75o5")
+shader_parameter/normal_map = ExtResource("3_gwdjv")
+shader_parameter/tile_size = Vector2(0.5625, 0.5625)
+shader_parameter/roughness = 0.88
