@@ -1,0 +1,127 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://materials/hall_walnut.tres" id="wood"]
+[ext_resource type="Texture2D" path="res://textures/hall/paintings.png" id="art"]
+
+[sub_resource type="StandardMaterial3D" id="Linen"]
+albedo_color = Color(0.96, 0.923, 0.854, 1)
+roughness = 0.95
+
+[sub_resource type="BoxMesh" id="Mat"]
+material = SubResource("Linen")
+size = Vector3(0.412, 0.752, 0.023)
+
+[sub_resource type="BoxMesh" id="Rail"]
+material = ExtResource("wood")
+size = Vector3(0.44, 0.014, 0.033)
+
+[sub_resource type="BoxMesh" id="Stile"]
+material = ExtResource("wood")
+size = Vector3(0.014, 0.752, 0.033)
+
+[sub_resource type="StandardMaterial3D" id="UpperPaper"]
+albedo_texture = ExtResource("art")
+roughness = 0.94
+uv1_scale = Vector3(0.324, 0.98, 1)
+uv1_offset = Vector3(0.006, 0.01, 0)
+texture_filter = 5
+
+[sub_resource type="QuadMesh" id="UpperPrint"]
+material = SubResource("UpperPaper")
+size = Vector2(0.332, 0.67)
+
+[sub_resource type="StandardMaterial3D" id="MiddlePaper"]
+albedo_texture = ExtResource("art")
+roughness = 0.94
+uv1_scale = Vector3(0.324, 0.98, 1)
+uv1_offset = Vector3(0.338, 0.01, 0)
+texture_filter = 5
+
+[sub_resource type="QuadMesh" id="MiddlePrint"]
+material = SubResource("MiddlePaper")
+size = Vector2(0.332, 0.67)
+
+[sub_resource type="StandardMaterial3D" id="LowerPaper"]
+albedo_texture = ExtResource("art")
+roughness = 0.94
+uv1_scale = Vector3(0.324, 0.98, 1)
+uv1_offset = Vector3(0.67, 0.01, 0)
+texture_filter = 5
+
+[sub_resource type="QuadMesh" id="LowerPrint"]
+material = SubResource("LowerPaper")
+size = Vector2(0.332, 0.67)
+
+[node name="StairPictures" type="Node3D"]
+
+[node name="Upper" type="MeshInstance3D" parent="."]
+position = Vector3(-0.60, 0.40, 0)
+mesh = SubResource("Mat")
+
+[node name="Landscape" type="MeshInstance3D" parent="Upper"]
+position = Vector3(0, 0, 0.012)
+mesh = SubResource("UpperPrint")
+
+[node name="Top" type="MeshInstance3D" parent="Upper"]
+position = Vector3(0, 0.383, 0.005)
+mesh = SubResource("Rail")
+
+[node name="Bottom" type="MeshInstance3D" parent="Upper"]
+position = Vector3(0, -0.383, 0.005)
+mesh = SubResource("Rail")
+
+[node name="Left" type="MeshInstance3D" parent="Upper"]
+position = Vector3(-0.213, 0, 0.005)
+mesh = SubResource("Stile")
+
+[node name="Right" type="MeshInstance3D" parent="Upper"]
+position = Vector3(0.213, 0, 0.005)
+mesh = SubResource("Stile")
+
+[node name="Middle" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0, 0)
+mesh = SubResource("Mat")
+
+[node name="Landscape" type="MeshInstance3D" parent="Middle"]
+position = Vector3(0, 0, 0.012)
+mesh = SubResource("MiddlePrint")
+
+[node name="Top" type="MeshInstance3D" parent="Middle"]
+position = Vector3(0, 0.383, 0.005)
+mesh = SubResource("Rail")
+
+[node name="Bottom" type="MeshInstance3D" parent="Middle"]
+position = Vector3(0, -0.383, 0.005)
+mesh = SubResource("Rail")
+
+[node name="Left" type="MeshInstance3D" parent="Middle"]
+position = Vector3(-0.213, 0, 0.005)
+mesh = SubResource("Stile")
+
+[node name="Right" type="MeshInstance3D" parent="Middle"]
+position = Vector3(0.213, 0, 0.005)
+mesh = SubResource("Stile")
+
+[node name="Lower" type="MeshInstance3D" parent="."]
+position = Vector3(0.60, -0.40, 0)
+mesh = SubResource("Mat")
+
+[node name="Landscape" type="MeshInstance3D" parent="Lower"]
+position = Vector3(0, 0, 0.012)
+mesh = SubResource("LowerPrint")
+
+[node name="Top" type="MeshInstance3D" parent="Lower"]
+position = Vector3(0, 0.383, 0.005)
+mesh = SubResource("Rail")
+
+[node name="Bottom" type="MeshInstance3D" parent="Lower"]
+position = Vector3(0, -0.383, 0.005)
+mesh = SubResource("Rail")
+
+[node name="Left" type="MeshInstance3D" parent="Lower"]
+position = Vector3(-0.213, 0, 0.005)
+mesh = SubResource("Stile")
+
+[node name="Right" type="MeshInstance3D" parent="Lower"]
+position = Vector3(0.213, 0, 0.005)
+mesh = SubResource("Stile")

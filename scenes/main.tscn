@@ -4,6 +4,7 @@
 
 [ext_resource type="PackedScene" path="res://scenes/hall_decor.tscn" id="hall"]
 [ext_resource type="PackedScene" path="res://scenes/bedroom_a.tscn" id="bedroom"]
+[ext_resource type="PackedScene" path="res://scenes/bedroom_c.tscn" id="bedroom_c"]
 [ext_resource type="PackedScene" path="res://scenes/office_tv.tscn" id="office_tv"]
 [ext_resource type="PackedScene" path="res://scenes/stair_lights.tscn" id="stairs"]
 
@@ -49,7 +50,6 @@
 [ext_resource type="PackedScene" path="res://models/bathroom-vanity.glb" id="38_sgvw8"]
 [ext_resource type="PackedScene" path="res://models/office/desk.glb" id="39_6nfnn"]
 [ext_resource type="PackedScene" path="res://models/office/back-wall.glb" id="40_4ue30"]
-[ext_resource type="PackedScene" path="res://models/doubleBed.glb" id="42_gr8w0"]
 [ext_resource type="PackedScene" path="res://models/generated/mirrors.glb" id="43_673bd"]
 [ext_resource type="PackedScene" path="res://models/entry-print.glb" id="44_akjxb"]
 [ext_resource type="PackedScene" path="res://models/sockets/single-switch.glb" id="45_vrx01"]
@@ -63,6 +63,7 @@
 [ext_resource type="Script" path="res://scripts/walls.gd" id="53_engxj"]
 [ext_resource type="Script" path="res://scripts/tour.gd" id="54_raiwf"]
 [ext_resource type="Script" path="res://scripts/tools.gd" id="55_roort"]
+[ext_resource type="Script" path="res://scripts/porch.gd" id="porch_script"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_1v6qk"]
 shader = ExtResource("3_1v6qk")
@@ -394,6 +395,9 @@ transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -4.6
 [node name="BedroomA" parent="Furniture" instance=ExtResource("bedroom")]
 position = Vector3(-10.85, 3.6, 0.15)
 
+[node name="BedroomC" parent="Furniture" instance=ExtResource("bedroom_c")]
+position = Vector3(-6.85, 3.6, 0.15)
+
 [node name="entranceShoeCabinet" parent="Furniture" unique_id=2074783270 instance=ExtResource("19_kjtvk")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.99, 0.6, 4.1)
 
@@ -504,12 +508,6 @@ rotation = Vector3(0, 1.57079633, 0)
 [node name="officeFeatureWall" parent="Furniture" unique_id=1743514285 instance=ExtResource("40_4ue30")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4.15, 3.75, 7.75)
 
-[node name="second Room bigBed" parent="Furniture" unique_id=1086940216 instance=ExtResource("42_gr8w0")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -9.875, 3.6, 7.5)
-
-[node name="third Room bigBed" parent="Furniture" unique_id=755404160 instance=ExtResource("42_gr8w0")]
-transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -4.87, 3.6, 2.77)
-
 [node name="Mirrors" parent="Furniture" unique_id=2143272497 instance=ExtResource("43_673bd")]
 
 [node name="EntrancePrint" parent="Furniture" unique_id=330026222 instance=ExtResource("44_akjxb")]
@@ -558,6 +556,9 @@ transform = Transform3D(-4.371139e-08, -1, 0, -4.371139e-08, 1.9106855e-15, -1, 
 [node name="Doors" parent="." unique_id=2042410129 instance=ExtResource("48_73205")]
 
 [node name="EntranceFloor" parent="." unique_id=967285688 instance=ExtResource("49_0tljd")]
+
+[node name="Porch" type="Node3D" parent="."]
+script = ExtResource("porch_script")
 
 [node name="WindowCollision" type="StaticBody3D" parent="." unique_id=56401833]
 

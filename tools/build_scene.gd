@@ -17,11 +17,13 @@ func _init() -> void:
 	for group: Array in [["Fixed", data.fixed], ["Furniture", data.furniture], ["Switches", data.interactive]]:
 		var parent := add(Node3D.new(), group[0])
 		for model: Dictionary in group[1]:
-			if model.name == "bigBed": # BedroomA replaces the legacy bed and its collision.
+			# A and C have custom furniture. Keep B clear for redesign.
+			if model.name in ["bigBed", "second Room bigBed", "third Room bigBed"]:
 				continue
 			add_model(model, parent)
 	for part: String in ["windows", "doors", "entrance_floor"]:
 		instance("res://models/generated/%s.glb" % part, part.to_pascal_case(), house)
+	add(Node3D.new(), "Porch").set_script(load("res://scripts/porch.gd"))
 	instance("res://models/generated/mirrors.glb", "Mirrors", house.get_node("Furniture"))
 	instance("res://models/entry-print.glb", "EntrancePrint", house.get_node("Furniture")).position = Vector3(-4.99, 0.6, 4.1)
 	add_window_collision()
@@ -29,6 +31,7 @@ func _init() -> void:
 	instance("res://scenes/understairs.tscn", "Understairs", house.get_node("Furniture"))
 	instance("res://scenes/hall_decor.tscn", "HallDecor", house.get_node("Furniture"))
 	instance("res://scenes/bedroom_a.tscn", "BedroomA", house.get_node("Furniture")).position = Vector3(-10.85, 3.6, 0.15)
+	instance("res://scenes/bedroom_c.tscn", "BedroomC", house.get_node("Furniture")).position = Vector3(-6.85, 3.6, 0.15)
 	var office_tv := instance("res://scenes/office_tv.tscn", "OfficeTV", house.get_node("Furniture"))
 	office_tv.position = Vector3(-6.85, 4.82, 7.425)
 	office_tv.rotation.y = PI / 2.0

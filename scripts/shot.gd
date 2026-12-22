@@ -10,6 +10,7 @@ var seconds: float
 var focal_length := 18.0
 var _eye: CameraPath
 var _focus: CameraPath
+var _stops := false
 # Room sweeps only
 var _room := {}
 
@@ -18,6 +19,7 @@ static func tracking(data: Dictionary) -> Shot:
 	shot.seconds = data.seconds
 	shot._eye = CameraPath.new(data.path)
 	shot._focus = CameraPath.new(data.focus)
+	shot._stops = data.get("ease", "") == "stop"
 	return shot
 
 ## Walk in through the door, then turn through all four walls, backing off from each one.
@@ -46,13 +48,22 @@ static func sweep(room: Dictionary) -> Shot:
 ## Returns [eye, focus].
 func pose(t: float) -> Array[Vector3]:
 	if _room.is_empty():
-		var u := t - 0.2 * sin(TAU * t) / TAU # ease in and out without stopping
+		# Ease in and out without stopping, or ("ease": "stop") come to rest at both ends,
+		# so a turn on the spot can follow without a jolt
+		var u := t - (1.0 if _stops else 0.2) * sin(TAU * t) / TAU
 		return [_eye.at(u), _focus.at(u)]
 	var time := t * seconds
 	if time < ENTRY_SECONDS:
 		return [_eye.at(smoothstep(0.0, 1.0, time / ENTRY_SECONDS)), facing(_room.start)[1]]
 	var k := (time - ENTRY_SECONDS) / (seconds - ENTRY_SECONDS)
 	return facing(_room.start + TAU * (k - DWELL * sin(4.0 * TAU * k) / (4.0 * TAU)))
+
+## Where a room sweep turns around, once it is through the door: the camera is kept on the
+## near side of anything between here and its eye. INF while entering, and for tracking shots.
+func pivot(t: float) -> Vector3:
+	if _room.is_empty() or t * seconds < ENTRY_SECONDS:
+		return Vector3.INF
+	return Vector3(_room.middle.x, _room.floor + EYE_HEIGHT, _room.middle.y)
 
 func facing(angle: float) -> Array[Vector3]:
 	var c := cos(angle)

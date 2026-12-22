@@ -1,0 +1,31 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://models/bedroom-c/bedroom-c.glb" id="model"]
+[ext_resource type="Script" path="res://scripts/bedroom_c.gd" id="script"]
+
+[sub_resource type="BoxShape3D" id="wardrobe"]
+size = Vector3(0.55,2.795,1.8175)
+[sub_resource type="BoxShape3D" id="bed"]
+size = Vector3(1,0.6,2.1)
+[sub_resource type="BoxShape3D" id="shelves"]
+size = Vector3(0.85,1.68,0.225)
+[sub_resource type="CylinderShape3D" id="basket"]
+radius = 0.175
+height = 0.33
+
+[node name="BedroomC" type="Node3D"]
+script = ExtResource("script")
+[node name="Interior" parent="." instance=ExtResource("model")]
+[node name="Collision" type="StaticBody3D" parent="."]
+[node name="Closet" type="CollisionShape3D" parent="Collision"]
+position = Vector3(0.275,1.3975,2.09125)
+shape = SubResource("wardrobe")
+[node name="Bed" type="CollisionShape3D" parent="Collision"]
+position = Vector3(2.2,0.3,2)
+shape = SubResource("bed")
+[node name="Bookcase" type="CollisionShape3D" parent="Collision"]
+position = Vector3(2.215,0.84,3.7175)
+shape = SubResource("shelves")
+[node name="Basket" type="CollisionShape3D" parent="Collision"]
+position = Vector3(0.625,0.165,0.553)
+shape = SubResource("basket")
