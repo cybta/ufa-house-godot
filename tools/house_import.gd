@@ -7,7 +7,7 @@ extends "res://tools/model_import.gd"
 func _post_import(scene: Node) -> Object:
 	var floor_mesh: MeshInstance3D = scene.find_child("F1", true, false)
 	var source := floor_mesh.mesh as ArrayMesh
-	var result := ArrayMesh.new()
+	var result := ImporterMesh.new()
 	var moved := 0
 	for i in source.get_surface_count():
 		var arrays := source.surface_get_arrays(i)
@@ -21,12 +21,13 @@ func _post_import(scene: Node) -> Object:
 				points[j].z += 68.0
 				moved += 1
 		arrays[Mesh.ARRAY_VERTEX] = points
-		result.add_surface_from_arrays(source.surface_get_primitive_type(i), arrays)
-		result.surface_set_material(i, source.surface_get_material(i))
-		result.surface_set_name(i, source.surface_get_name(i))
+		result.add_surface(source.surface_get_primitive_type(i), arrays, [], {},
+				source.surface_get_material(i), source.surface_get_name(i))
 	if moved == 0:
 		push_error("Could not locate the lower stair soffit in F1")
 	else:
-		result.resource_name = source.resource_name
-		floor_mesh.mesh = result
+		# The stair correction rebuilds the surfaces after the GLB importer ran.
+		result.generate_lods(25.0, 60.0, [])
+		floor_mesh.mesh = result.get_mesh()
+		floor_mesh.mesh.resource_name = source.resource_name
 	return super._post_import(scene)

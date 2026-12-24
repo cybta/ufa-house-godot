@@ -17,7 +17,6 @@
 [ext_resource type="PackedScene" path="res://models/stair-railing.glb" id="6_kf5aa"]
 [ext_resource type="Script" path="res://addons/sky_3d/src/TimeOfDay.gd" id="6_t5ykj"]
 [ext_resource type="PackedScene" path="res://models/land.glb" id="7_t5ykj"]
-[ext_resource type="PackedScene" path="res://models/container.glb" id="8_e755i"]
 [ext_resource type="PackedScene" path="res://models/radiators/700.glb" id="9_ro3en"]
 [ext_resource type="PackedScene" path="res://models/radiators/utility-heater.glb" id="10_od4ux"]
 [ext_resource type="PackedScene" path="res://models/radiators/800.glb" id="11_xhfw6"]
@@ -64,6 +63,9 @@
 [ext_resource type="Script" path="res://scripts/tour.gd" id="54_raiwf"]
 [ext_resource type="Script" path="res://scripts/tools.gd" id="55_roort"]
 [ext_resource type="Script" path="res://scripts/porch.gd" id="porch_script"]
+[ext_resource type="Script" path="res://scripts/garden.gd" id="garden_script"]
+[ext_resource type="PackedScene" path="res://models/generated/garden.glb" id="garden_mesh"]
+[ext_resource type="PackedScene" path="res://scenes/bmw_e21.tscn" id="car_e21"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_1v6qk"]
 shader = ExtResource("3_1v6qk")
@@ -185,7 +187,7 @@ size = Vector3(1.6, 2.4, 0.6)
 size = Vector3(1.4, 2.1, 0.074)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_2cr71"]
-size = Vector3(1.6, 2.1, 0.074)
+size = Vector3(0.877, 2.1, 0.074)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_1hbcg"]
 size = Vector3(1.4, 2, 0.074)
@@ -277,9 +279,6 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7.5
 
 [node name="land" parent="Fixed" unique_id=911179880 instance=ExtResource("7_t5ykj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11, 0, 1)
-
-[node name="container" parent="Fixed" unique_id=99918194 instance=ExtResource("8_e755i")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -21, 0.95, 13)
 
 [node name="entrance radiator" parent="Fixed" unique_id=1658642241 instance=ExtResource("9_ro3en")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.43, 1, 4.2)
@@ -560,6 +559,12 @@ transform = Transform3D(-4.371139e-08, -1, 0, -4.371139e-08, 1.9106855e-15, -1, 
 [node name="Porch" type="Node3D" parent="."]
 script = ExtResource("porch_script")
 
+[node name="Garden" parent="." instance=ExtResource("garden_mesh")]
+script = ExtResource("garden_script")
+
+[node name="BMW_E21" parent="." instance=ExtResource("car_e21")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -1.88, 0.02, 14.19)
+
 [node name="WindowCollision" type="StaticBody3D" parent="." unique_id=56401833]
 
 [node name="Box" type="CollisionShape3D" parent="WindowCollision" unique_id=1927716570]
@@ -567,7 +572,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.05, 1.65, -0.025)
 shape = SubResource("BoxShape3D_4ahvx")
 
 [node name="Box2" type="CollisionShape3D" parent="WindowCollision" unique_id=961834219]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.05, 1.65, -0.025)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.4115, 1.65, -0.025)
 shape = SubResource("BoxShape3D_2cr71")
 
 [node name="Box3" type="CollisionShape3D" parent="WindowCollision" unique_id=703799949]

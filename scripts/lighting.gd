@@ -27,10 +27,10 @@ var elevation := 0.0 # of the sun, degrees
 
 var _since_update := 0.0
 
-@onready var sky: Sky3D = $Sky3D
-@onready var dome: SkyDome = $Sky3D/SkyDome
-@onready var clock: TimeOfDay = $Sky3D/TimeOfDay
-@onready var environment: Environment = sky.environment
+@onready var sky: Sky3D = get_node_or_null("Sky3D")
+@onready var dome: SkyDome = get_node_or_null("Sky3D/SkyDome")
+@onready var clock: TimeOfDay = get_node_or_null("Sky3D/TimeOfDay")
+@onready var environment: Environment = sky.environment if sky else $WorldEnvironment.environment
 
 func _ready() -> void:
 	go_live()
@@ -65,6 +65,21 @@ func toggle() -> void:
 func use(date: Dictionary, minutes: float) -> void:
 	var sun := Sun.at(date, minutes)
 	elevation = sun.elevation
+	var daylight := smoothstep(-6.0, 8.0, elevation)
+	if sky:
+		update_sky(date, minutes, sun, daylight)
+	else:
+		var direct: DirectionalLight3D = $Sun
+		direct.look_at(direct.global_position - Sun.direction(sun))
+		direct.light_energy = SUN_ENERGY * smoothstep(0.0, 12.0, elevation)
+		environment.background_color = Color("#171d26").lerp(Color("#ebe9de"), daylight)
+	environment.ambient_light_color = NIGHT_BOUNCE.lerp(DAY_BOUNCE, daylight)
+	environment.ambient_light_energy = lerpf(NIGHT_AMBIENT, DAY_AMBIENT, daylight)
+	environment.ssao_intensity = lerpf(2.0, 2.5, daylight)
+	environment.tonemap_agx_contrast = lerpf(1.22, 1.15, daylight)
+	RenderingServer.global_shader_parameter_set("wallpaper_daylight", daylight)
+
+func update_sky(date: Dictionary, minutes: float, sun: Dictionary, daylight: float) -> void:
 	var north := deg_to_rad(Sun.PLAN_NORTH)
 
 	# Moon and stars, from Sky3D's own astronomy
@@ -83,13 +98,7 @@ func use(date: Dictionary, minutes: float) -> void:
 	dome.sun_altitude = -deg_to_rad(90.0 - elevation)
 	dome.sun_azimuth = north - deg_to_rad(sun.azimuth)
 
-	var daylight := smoothstep(-6.0, 8.0, elevation)
-	environment.ambient_light_color = NIGHT_BOUNCE.lerp(DAY_BOUNCE, daylight) # after the sun: Sky3D sets its own
 	dome.ground_color = Color(0.3, 0.28, 0.25).lerp(Color(1.05, 0.9, 0.72), daylight) # haze below the horizon
-	environment.ambient_light_energy = lerpf(NIGHT_AMBIENT, DAY_AMBIENT, daylight)
-	environment.ssao_intensity = lerpf(2.0, 2.5, daylight)
-	environment.tonemap_agx_contrast = lerpf(1.22, 1.15, daylight)
-	RenderingServer.global_shader_parameter_set("wallpaper_daylight", daylight) # their boost fades at dusk
 
 ## Sky3D paints a deep orange sunset whenever the sun is low, but in Ufa the winter sun stays
 ## under 12 degrees all day. This keeps the orange for the last few degrees before the horizon.

@@ -6,6 +6,7 @@ signal finished
 
 const CLEARANCE := 0.2 # m: the lens stays this far from walls, furniture and closed wardrobes
 
+@export_file("*.json") var tour_file := "res://data/tours.json"
 var choices: Array[Dictionary] = [] # {id, label, floor, shots, seconds}
 var playing := false
 var _shots: Array = []
@@ -21,7 +22,7 @@ func _ready() -> void:
 	far = 1000.0
 	_lens.radius = CLEARANCE
 	set_process(false)
-	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/tours.json"))
+	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(tour_file))
 	add_choice("house", "Whole house", "", data.house.map(Shot.tracking))
 	for room: Dictionary in data.rooms:
 		add_choice(room.id, room.label, room.floor, [Shot.sweep(room.shot)])

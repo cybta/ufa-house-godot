@@ -10,7 +10,9 @@ const INSIDE_X := Vector2(-10.86, -4.14)
 const INSIDE_Z := Vector2(0.14, 8.86)
 
 var finishes: Array = []
-var defaults: Dictionary = {}
+@export var defaults: Dictionary = {}
+@export var settings_key := "walls"
+@export var area_note := "Net wall area, bathrooms excluded. Add a cutting allowance when buying."
 var highlighted := ""
 
 # wall name -> {mesh, surface, finish, area, facade}
@@ -20,14 +22,17 @@ var _overlays: Array[Node] = []
 func _ready() -> void:
 	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/scene.json"))
 	finishes = data.finishes + CustomPapers.all()
-	defaults = data.wall_defaults
-	var saved: Variant = JSON.parse_string(Settings.read("walls", "null"))
+	if defaults.is_empty():
+		defaults = data.wall_defaults
+	var saved: Variant = JSON.parse_string(Settings.read(settings_key, "null"))
 	var choices: Dictionary = saved if saved is Dictionary else defaults
 	for mesh: MeshInstance3D in get_node("../Fixed/house").find_children("*", "MeshInstance3D", true, false):
 		for i in mesh.mesh.get_surface_count():
 			if mesh.has_meta("wall_%d" % i):
 				var wall: String = mesh.get_meta("wall_%d" % i)
 				_walls[wall] = measure(mesh, i)
+				# Preserve the original exterior render when reverting a wallpaper.
+				_walls[wall].original_material = mesh.get_surface_override_material(i)
 				wear(wall, choices.get(wall, ORIGINAL))
 
 ## Name of the wall at a Picker hit, or "".
@@ -63,7 +68,7 @@ func wear(wall: String, finish: String) -> void:
 		finish = ORIGINAL
 	w.finish = finish
 	w.mesh.set_surface_override_material(w.surface,
-			null if finish == ORIGINAL else material_of(finish))
+			w.original_material if finish == ORIGINAL else material_of(finish))
 
 func material_of(finish: String) -> Material:
 	var paper := info(finish)
@@ -104,7 +109,7 @@ func save() -> void:
 	for wall: String in _walls:
 		if _walls[wall].finish != ORIGINAL:
 			choices[wall] = _walls[wall].finish
-	Settings.write("walls", JSON.stringify(choices))
+	Settings.write(settings_key, JSON.stringify(choices))
 
 ## finish -> {inside, facade} in m2, in the order of the finish list
 func usage() -> Dictionary:
@@ -156,4 +161,5 @@ func measure(mesh: MeshInstance3D, surface: int) -> Dictionary:
 	var centre := box.get_center()
 	var facade := (centre.x < INSIDE_X.x or centre.x > INSIDE_X.y) if box.size.x < box.size.z \
 			else (centre.z < INSIDE_Z.x or centre.z > INSIDE_Z.y)
-	return {"mesh": mesh, "surface": surface, "finish": ORIGINAL, "area": area, "facade": facade}
+	return {"mesh": mesh, "surface": surface, "finish": ORIGINAL, "area": area,
+			"facade": mesh.get_meta("facade", facade)}

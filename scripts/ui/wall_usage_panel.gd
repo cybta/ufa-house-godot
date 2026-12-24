@@ -51,7 +51,7 @@ func refresh() -> void:
 	Ui.label(grid, "Total")
 	Ui.label(grid, Ui.square_metres(total.inside))
 	Ui.label(grid, Ui.square_metres(total.facade))
-	Ui.label(_box, "Net wall area, bathrooms excluded. Add a cutting allowance when buying.", 11, 0.6)
+	Ui.label(_box, walls.area_note, 11, 0.6)
 	Ui.label(_box, "Press 1-%d to highlight where a finish is used, 0 to clear." % number, 11, 0.8)
 	Ui.button(_box, "Reset to default", _confirm.popup_centered)
 

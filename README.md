@@ -2,6 +2,31 @@
 
 Desktop version of the `3d-ufahouse` web app, for Godot 4.8 (Forward+). Open this folder in Godot and press F5.
 
+Choose **Bikhanov's Appartment** or **Saad's House** on the opening screen.
+Use **Tab → Choose another home** to switch. Only the selected scene loads.
+
+## Bikhanov's Appartment
+
+`scenes/douna_house.tscn` starts in an enclosed landing. Press **E** to open the
+entrance door, then click to capture the mouse and walk in. **H** hides the
+living room furniture, including the dining set by the window. The other rooms
+are empty. **F** changes the laminate tone. Wall and floor choices are saved
+separately for each home. The entrance print, beds and wardrobe controls below
+apply only to Saad's House.
+
+The layout follows `ref/douna-house/house/house_plan_measured.svg` at 1 mm per
+drawing unit. The cropped sides are closed. The added landing has a clear
+width of 1.66 m and depth of 3.43 m. The 2.8 m ceiling, window heights and low
+exterior parapets are estimates. The apartment uses ambient and directional
+light without Sky3D.
+
+Run `godot --headless -s res://tools/build_douna.gd` to regenerate the apartment.
+This overwrites only `scenes/douna_house.tscn`. Run
+`godot --headless --fixed-fps 60 -s res://tools/test_douna.gd` to check the selector,
+doorways, table clearance, lighting, finishes and tours.
+
+## Launchers
+
 From a terminal, both full screen (Alt+F4 quits, `--windowed` for a window):
 
 - `.\tools\run_game.cmd`: full resolution, sharpest
@@ -35,6 +60,34 @@ From a terminal, both full screen (Alt+F4 quits, `--windowed` for a window):
 - `tools/capture.gd`: renders the views in `data/shots.json`, to compare with the web app.
 - `tools/walk_test.gd`: walks from the garden to the upper floor and checks doors and stairs.
 
+## Garden
+
+Run `blender --background --python tools/garden.py` from the project root to rebuild
+`models/generated/garden.glb` and the editable `captures/garden.blend`. The latter
+contains the garden, closed steel workshop and window surrounds. The house is a separate Godot asset.
+The Blender script uses metres in the order east, south, height.
+Rebuilding uses the modern fire pit lounge, swing set, sandbox and kids' house from
+CS Environment Elements, including the playground models' original materials.
+The eight trees in `tools/garden_trees.py` use the plugin's oak and maple growth
+rules and scanned bark maps. Their curved foliage meshes share the existing
+`textures/ground/apple.png` image. Tree positions and seeds live in `tools/garden.py`.
+Set `CS_ENV_ROOT` to the directory containing `cs_environment_elements` if it
+is outside `C:/cybta/blender-plugins/cs-environment-elements`. Godot uses the
+exported GLB directly and runs without the Blender plugin.
+
+Godot loads the garden through `scenes/main.tscn`. The script `scripts/garden.gd`
+uses the original land collision and applies the exterior materials. ChatGPT Image
+textures in `textures/ground/` include `apple.png` for the foliage, `garden.png` for
+grass, gravel, timber and plaster, and `lounge.png` for stone, oak and upholstery.
+After importing, run `tools\run_game.cmd --windowed --resolution 1152x864 -s tools/render_garden.gd`
+for daylight and dusk views under `captures/` and per-view rendering counters.
+
+All GLB imports enable mesh LODs. Godot skips surfaces too small to simplify.
+The garden uses separate fence and planting sections for frustum culling.
+Occlusion culling uses the exterior wall triangles and a plane inside the carport roof.
+Mirror viewports drop to 2 x 2 pixels after three inactive seconds and return to full
+resolution when visible in their active area. Hidden models remain loaded.
+
 ## Sun and sky
 
 The game starts at the current date and time in Ufa and follows it, whatever the computer's time zone.
@@ -50,6 +103,8 @@ Tab > Sun shows another date or time; closing the panel returns to the real one.
 Videos always use the same spring daylight, at any hour.
 
 `.\tools\record_tour.ps1 -Tour guest` writes `captures/guest.mp4` in 1080p. Without `-Tour` it records the whole house.
+Use `.\tools\record_tour.ps1 -HomeName Bikhanov` for the apartment. Its room
+tours are `entrance`, `open-space`, `dining`, `guest` and `bedroom-a`.
 
 ## Your own wallpapers
 

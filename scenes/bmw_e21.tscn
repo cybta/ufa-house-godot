@@ -1,0 +1,46 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://models/generated/bmw_e21.glb" id="1_car"]
+[ext_resource type="Script" path="res://scripts/bmw_e21.gd" id="2_detail"]
+[ext_resource type="Shader" path="res://shaders/e21_contact.gdshader" id="3_contact"]
+
+[sub_resource type="ShaderMaterial" id="occlusion"]
+shader = ExtResource("3_contact")
+
+[sub_resource type="PlaneMesh" id="shadow"]
+material = SubResource("occlusion")
+size = Vector2(2.5, 5)
+
+[sub_resource type="BoxShape3D" id="body"]
+size = Vector3(1.61, 0.72, 4.23)
+
+[sub_resource type="BoxShape3D" id="cabin"]
+size = Vector3(1.41, 0.54, 2.12)
+
+[node name="BMW_E21" type="StaticBody3D"]
+script = ExtResource("2_detail")
+
+[node name="Model" parent="." instance=ExtResource("1_car")]
+
+[node name="Contact" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.0305, 0)
+cast_shadow = 0
+mesh = SubResource("shadow")
+
+[node name="RearPlate" type="Label3D" parent="."]
+position = Vector3(0, 0.407, -2.13)
+rotation = Vector3(0.075, 3.141593, 0)
+pixel_size = 0.0015
+text = "BMW  E21"
+font_size = 60
+outline_size = 0
+modulate = Color(0.045, 0.05, 0.06, 1)
+double_sided = false
+
+[node name="Body" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.47, -0.035)
+shape = SubResource("body")
+
+[node name="Cabin" type="CollisionShape3D" parent="."]
+position = Vector3(0, 1.09, -0.31)
+shape = SubResource("cabin")

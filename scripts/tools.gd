@@ -79,7 +79,10 @@ func toggle_menu() -> void:
 	for id: String in NAMES:
 		Ui.button(row, NAMES[id], select.bind(id))
 	Ui.button(row, "Hide tools", select.bind(""))
-	Ui.label(box, "WASD walk · E door · L lamps · N night · H furniture\nF floor · P entrance mirror/print · Shift+L wall materials", 12, 0.65)
+	Ui.button(box, "Choose another home", func() -> void:
+		get_tree().change_scene_to_file("res://scenes/homes.tscn"))
+	var entrance_hint := " · P entrance mirror/print" if get_parent().has_node("Furniture/EntrancePrint") else ""
+	Ui.label(box, "WASD walk · E door · L lamps · N night · H furniture\nF floor%s · Shift+L wall materials" % entrance_hint, 12, 0.65)
 
 func close_menu() -> void:
 	if _menu:
