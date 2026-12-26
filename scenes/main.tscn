@@ -65,6 +65,7 @@
 [ext_resource type="Script" path="res://scripts/porch.gd" id="porch_script"]
 [ext_resource type="Script" path="res://scripts/garden.gd" id="garden_script"]
 [ext_resource type="PackedScene" path="res://models/generated/garden.glb" id="garden_mesh"]
+[ext_resource type="PackedScene" path="res://models/generated/intex_pool.glb" id="intex_pool"]
 [ext_resource type="PackedScene" path="res://scenes/bmw_e21.tscn" id="car_e21"]
 [ext_resource type="PackedScene" path="res://scenes/rav4_xa50.tscn" id="car_rav4"]
 
@@ -563,6 +564,9 @@ script = ExtResource("porch_script")
 
 [node name="Garden" parent="." instance=ExtResource("garden_mesh")]
 script = ExtResource("garden_script")
+
+[node name="IntexPool" parent="." instance=ExtResource("intex_pool")]
+position = Vector3(-8.8, 0, -6.5)
 
 [node name="BMW_E21" parent="." instance=ExtResource("car_e21")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -1.88, 0.02, 14.19)

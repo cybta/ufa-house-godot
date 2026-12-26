@@ -24,6 +24,7 @@ func _init() -> void:
 		instance("res://models/generated/%s.glb" % part, part.to_pascal_case(), house)
 	add(Node3D.new(), "Porch").set_script(load("res://scripts/porch.gd"))
 	instance("res://models/generated/garden.glb", "Garden", house).set_script(load("res://scripts/garden.gd"))
+	instance("res://models/generated/intex_pool.glb", "IntexPool", house).position = Vector3(-8.8, 0, -6.5)
 	instance("res://scenes/bmw_e21.tscn", "BMW_E21", house).transform = Transform3D(
 			Basis(Vector3.UP, PI / 2), Vector3(-1.88, .02, 14.19))
 	instance("res://scenes/rav4_xa50.tscn", "Toyota_RAV4", house).transform = Transform3D(
