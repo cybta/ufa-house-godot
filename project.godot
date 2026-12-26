@@ -10,7 +10,10 @@ config_version=5
 
 [application]
 
-config/name="Ufa House"
+config/name="theHouses"
+config/use_custom_user_dir=true
+config/custom_user_dir_name="Godot/app_userdata/Ufa House"
+config/custom_user_dir_name.linux="godot/app_userdata/Ufa House"
 run/main_scene="res://scenes/homes.tscn"
 config/features=PackedStringArray("4.8", "Forward Plus")
 

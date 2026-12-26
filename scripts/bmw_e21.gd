@@ -15,6 +15,8 @@ func _ready() -> void:
 		for i in part.mesh.get_surface_count():
 			var mat := part.mesh.surface_get_material(i) as StandardMaterial3D
 			match mat.resource_name:
+				"E21_paint":
+					mat.albedo_color = Color("#999999")
 				"E21_roundel", "E21_headlamp", "E21_red", "E21_amber":
 					var detail := ShaderMaterial.new()
 					detail.shader = preload("res://shaders/e21_details.gdshader")

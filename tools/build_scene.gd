@@ -10,6 +10,7 @@ func _init() -> void:
 	house = Node3D.new()
 	house.name = "Main"
 	house.set_script(load("res://scripts/main.gd"))
+	house.set("tv_photo_directory", "res://textures/tv/saad")
 	add_lighting()
 	for group: Array in [["Fixed", data.fixed], ["Furniture", data.furniture], ["Switches", data.interactive]]:
 		var parent := add(Node3D.new(), group[0])
@@ -25,6 +26,8 @@ func _init() -> void:
 	instance("res://models/generated/garden.glb", "Garden", house).set_script(load("res://scripts/garden.gd"))
 	instance("res://scenes/bmw_e21.tscn", "BMW_E21", house).transform = Transform3D(
 			Basis(Vector3.UP, PI / 2), Vector3(-1.88, .02, 14.19))
+	instance("res://scenes/rav4_xa50.tscn", "Toyota_RAV4", house).transform = Transform3D(
+			Basis(Vector3.UP, PI / 2), Vector3(-1.88, .048, 11.55))
 	instance("res://models/generated/mirrors.glb", "Mirrors", house.get_node("Furniture"))
 	instance("res://models/entry-print.glb", "EntrancePrint", house.get_node("Furniture")).position = Vector3(-4.99, 0.6, 4.1)
 	add_window_collision()

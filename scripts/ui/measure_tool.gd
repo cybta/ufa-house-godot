@@ -1,7 +1,7 @@
 class_name MeasureTool
 extends Node3D
 ## Click two surfaces to get the distance between them: wall to wall when they are parallel.
-## After the first click the reading follows the aim. Backspace or right-click clears.
+## After the first click the reading follows the aim. M, Backspace or right-click clears.
 
 const REACH := 50.0
 const PARALLEL_DEG := 2.0
@@ -87,7 +87,7 @@ func refresh() -> void:
 		Ui.label(_box, centimetres(result.distance), 28).modulate = colour()
 		Ui.label(_box, "between the points " + centimetres(result.direct), 13, 0.75)
 	var next: String = ["Then click a second surface", "Click to fix the second point", "Click to measure again"][picks.size()]
-	Ui.label(_box, next + " · Backspace clears · M to exit", 12, 0.55)
+	Ui.label(_box, next + " · M resets · Esc opens tools", 12, 0.55)
 	for child: Label in _box.get_children():
 		child.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 

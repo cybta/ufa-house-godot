@@ -423,12 +423,13 @@ for i in range(-6,7):
 finish('Patio table',True)
 
 # Standing-seam carport. Drive in along -X through the existing east gate.
-# Pull the north-west post back from the path beside the house.
 def roof_height(x):
     return 3.04 + .041*x
 
 for x in [-4.94,1.39]:
-    for z in [10.58,15.37]:
+    # Align the gate-side post with the pedestrian-gate pier to widen the drive-in opening.
+    entrance_z = 9.55 if x == 1.39 else 10.58
+    for z in [entrance_z,15.37]:
         box(x,z,.05,.224,.224,.12,'graphite')
         box(x,z,.16,.154,.154,roof_height(x)-.35,'graphite')
     box(x,12.55,roof_height(x)-.25,.18,6.17,.23,'graphite')

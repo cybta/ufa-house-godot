@@ -10,11 +10,12 @@ var textured := false
 var shade_recesses := false
 var cache := {}
 
-func begin(material: StandardMaterial3D) -> void:
+func begin(material: StandardMaterial3D, wood_uv := false) -> void:
 	surface = SurfaceTool.new()
 	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
 	surface.set_material(material)
-	textured = material.albedo_texture != null
+	# Painted panels and frames can be switched to wood in the materials panel.
+	textured = wood_uv
 	shade_recesses = material.vertex_color_use_as_albedo
 
 func finish() -> ArrayMesh:
@@ -61,7 +62,7 @@ func field(r: Rect2, depth: float, face: int, horizontal := false) -> void:
 
 func casing(width: float, height: float, jamb: float, depth: float, swing: int,
 		paint: StandardMaterial3D) -> ArrayMesh:
-	begin(paint)
+	begin(paint, true)
 	var d := depth / 2
 	var opening := Rect2(-width / 2 + jamb, 0, width - 2 * jamb, height)
 	# Rounded back band, stepped flat, ogee and fine bead along the reveal.
@@ -82,7 +83,7 @@ func door_panel(width: float, height: float, material: StandardMaterial3D) -> Ar
 	var key := [width,height,material]
 	if cache.has(key):
 		return cache[key]
-	begin(material)
+	begin(material, true)
 	var outer := Rect2(-width / 2,0,width,height)
 	var stile := 108.0
 	for face: int in [-1,1]:
@@ -123,7 +124,7 @@ func skirting(length: float, paint: StandardMaterial3D) -> ArrayMesh:
 	return cache[key]
 
 func glazed_frame(width: float, height: float, paint: StandardMaterial3D) -> ArrayMesh:
-	begin(paint)
+	begin(paint, true)
 	# Keep the deeper bottom rail and put the glass into a rebated frame.
 	var glass := Rect2(-width/2+68,124,width-136,height-192)
 	var outer := Rect2(-width/2,0,width,height)

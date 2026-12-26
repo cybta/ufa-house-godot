@@ -1,4 +1,4 @@
-# Ufa House (Godot)
+# theHouses (Godot)
 
 Desktop version of the `3d-ufahouse` web app, for Godot 4.8 (Forward+). Open this folder in Godot and press F5.
 
@@ -10,7 +10,7 @@ Use **Tab → Choose another home** to switch. Only the selected scene loads.
 `scenes/douna_house.tscn` starts in an enclosed landing. Press **E** to open the
 entrance door, then click to capture the mouse and walk in. **H** hides the
 living room furniture, including the dining set by the window. The other rooms
-are empty. **F** changes the laminate tone. Wall and floor choices are saved
+are empty. **F** cycles through laminate finishes. Wall, door and floor choices are saved
 separately for each home. The entrance print, beds and wardrobe controls below
 apply only to Saad's House.
 
@@ -32,22 +32,33 @@ From a terminal, both full screen (Alt+F4 quits, `--windowed` for a window):
 - `.\tools\run_game.cmd`: full resolution, sharpest
 - `.\tools\run_game_67.cmd`: 3D at 67% resolution, smoother
 
+## Windows installer
+
+From the project root, run `installer\build_installer.bat -Version 0.0.1`.
+This needs Godot 4.8 with the Windows x64 release template and Inno Setup 6.
+Set `GODOT` to the Godot console executable if installed elsewhere.
+Share `installer\Output\theHousesSetup-0.0.1.exe`. It includes both homes,
+installs for the current Windows user and offers an optional desktop shortcut.
+
 ## Controls
 
 | Key | Action |
 |---|---|
 | Click / Esc | Capture / release the mouse |
 | WASD + mouse | Walk and look |
-| Tab | House tools: Sun, Wallpapers, Measure, Tours |
-| E | Open or close the door you are aiming at; with Wallpapers on, change the wall |
+| Shift + WASD | Run. Look down to see the animated body |
+| Tab | House tools: Sun, Wallpapers, Materials, Measure, Tours |
+| E | Open or close a door, sit on a chair or sofa, or stand up. With Wallpapers on, change the wall you are aiming at. |
+| E, ← / → | Open a TV photo album in Saad’s House, then browse with the arrow keys. Esc closes it. |
 | Shift+L | Wall materials and areas |
-| M / V | Leave measuring / replay the last tour |
+| M / Esc | Reset the current measurement / return from Measure to the tools menu |
+| V | Replay the last tour |
 | L | Open-space lamps on/off |
 | H | Furniture on/off |
 | K | Bedroom A wardrobe lighting on/off |
 | E at Bedroom A wardrobe | Slide the selected lower door sideways. Press again to close before choosing another bay. |
 | N | Night (or day, after dark), then back to the real time |
-| F | Dark / light floor (remembered) |
+| F | Cycle laminate finishes (remembered) |
 | P | Entrance mirror / print (remembered) |
 
 ## How it is built
@@ -112,9 +123,24 @@ Tab > Wallpapers, aim at a wall, press E, then **Import a picture from this comp
 picture in centimetres; **Edit** in the same menu changes it later or deletes the wallpaper. A picture made to repeat
 (seamless) looks best. Pictures are copied to `user://wallpapers`, at most 2048 pixels on the long side.
 
-## Saved choices
+## Materials and saved choices
 
-Wall finishes, floor and entrance wall are kept in `user://settings.cfg` (Project > Open User Data Folder).
+Open **Tab > Materials** in either home. Click a laminate swatch to change all
+laminate flooring. Tiles, balcony floors and the separate upstairs bathroom
+floor keep their original finishes. Under **Doors & frames**, choose one opening
+or all of them. **Original** restores the selected opening's authored materials.
+Glass, hardware and skirting keep their finishes. **Edit wallpapers** returns
+to wall selection. Aim at a wall and press **E**.
+
+Each home remembers its own choices in `user://settings.cfg` (Project > Open
+User Data Folder). **Export JSON** saves a snapshot of every wall face, the
+laminate and all door and frame choices for the current home. Save different
+filenames to compare designs. **Load JSON** checks the home, layout and finishes
+before asking to replace the current choices. Imported wallpaper images are
+referenced by ID and must still be in the local wallpaper library.
+
+Run `godot --headless -s res://tools/test_materials.gd` to test both homes
+with a separate settings file.
 
 ## Not ported
 

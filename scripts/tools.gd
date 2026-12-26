@@ -1,9 +1,9 @@
 class_name Tools
 extends Node
-## The house tools (Tab): sun, wallpapers, measure and tours. One is active at a time.
+## The house tools (Tab). One is active at a time.
 ## `-- --tour=<id>` on the command line plays one tour and quits (see tools/record_tour.ps1).
 
-const NAMES := {"sun": "Sun", "wallpapers": "Wallpapers", "measure": "Measure", "tours": "Tours"}
+const NAMES := {"sun": "Sun", "wallpapers": "Wallpapers", "materials": "Materials", "measure": "Measure", "tours": "Tours"}
 const WALL_REACH := 4.0
 
 @onready var player: Player = $"../Player"
@@ -53,9 +53,19 @@ func select(name_of_tool: String) -> void:
 			open_panel(sun_panel)
 		"wallpapers":
 			open_panel(Crosshair.new())
+		"materials":
+			var materials := MaterialsPanel.new()
+			materials.finishes = get_parent().finishes
+			materials.done.connect(select.bind(""), CONNECT_DEFERRED)
+			materials.edit_walls.connect(func() -> void:
+				select("wallpapers")
+				Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+			, CONNECT_DEFERRED)
+			open_panel(materials)
 		"measure":
 			_panel = MeasureTool.new()
 			get_parent().add_child(_panel)
+			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 		"tours":
 			open_panel(tour_panel())
 
@@ -67,7 +77,10 @@ func toggle_menu() -> void:
 	if _menu:
 		close_menu()
 		return
+	if tool == "materials":
+		select("")
 	close_wall_menu()
+	player.close_tv()
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	_menu = Control.new()
 	_menu.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -97,20 +110,30 @@ func _unhandled_key_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 		if key in [KEY_ESCAPE, KEY_V]:
 			tour.stop()
-	elif key == KEY_TAB or (key == KEY_QUOTELEFT and event.alt_pressed):
+	elif key == KEY_TAB and event.get_modifiers_mask() == 0:
+		get_viewport().set_input_as_handled()
 		toggle_menu()
 	elif key == KEY_ESCAPE:
-		close_menu()
+		if tool == "measure":
+			get_viewport().set_input_as_handled()
+			select("")
+			toggle_menu()
+		else:
+			close_menu()
+		if tool == "materials":
+			select("")
 	elif key == KEY_L and event.shift_pressed:
 		get_viewport().set_input_as_handled()
 		if tool != "wallpapers":
 			select("wallpapers")
 		show_usage(_usage == null)
 	elif key == KEY_M and tool == "measure":
-		select("")
+		get_viewport().set_input_as_handled()
+		(_panel as MeasureTool).clear()
 	elif key == KEY_V and tool == "tours":
 		play_tour(_last_tour)
-	elif key == KEY_E and aimed_wall != "" and player.aimed_door == null:
+	elif key == KEY_E and aimed_wall != "" and player.aimed_door == null \
+			and not player.has_seat_interaction() and not player.has_tv_interaction():
 		open_wall_menu(aimed_wall)
 
 func _process(delta: float) -> void:
@@ -182,6 +205,7 @@ func play_tour(id: String) -> bool:
 	if not tour.start(id):
 		return false
 	_last_tour = id
+	player.close_tv()
 	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
 	player.process_mode = Node.PROCESS_MODE_DISABLED
 	player.hint.text = ""

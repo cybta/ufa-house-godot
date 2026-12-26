@@ -41,6 +41,7 @@ func start(id: String) -> bool:
 			_shot = null
 			_previous = get_viewport().get_camera_3d()
 			playing = true
+			$"../Player".avatar.hide()
 			get_tree().call_group("doors", "hold_open", true)
 			current = true
 			show_frame()
@@ -52,6 +53,7 @@ func stop() -> void:
 	if not playing:
 		return
 	playing = false
+	$"../Player".avatar.show()
 	set_process(false)
 	get_tree().call_group("doors", "hold_open", false)
 	if _previous:

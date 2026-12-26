@@ -54,7 +54,7 @@ func _ready() -> void:
 	go_now()
 
 func go_now() -> void:
-	var now := Sun.now()
+	var now := Sun.now(lighting.utc_offset_minutes)
 	minutes = now.minutes
 	set_date(now)
 
@@ -77,7 +77,7 @@ func type_date(text: String) -> void:
 
 func set_date(value: Dictionary) -> void:
 	date = {"year": value.year, "month": value.month, "day": value.day}
-	_day = Sun.day(date)
+	_day = Sun.day(date, lighting.latitude, lighting.longitude, lighting.utc_offset_minutes)
 	_date_box.text = "%04d-%02d-%02d" % [date.year, date.month, date.day]
 	_header.text = "Real sun     sunrise %s · sunset %s" % [Sun.clock(_day.rise), Sun.clock(_day.set)]
 	set_minutes(minutes)
@@ -86,9 +86,11 @@ func set_minutes(value: float) -> void:
 	minutes = value
 	_slider.set_value_no_signal(value)
 	_clock.text = Sun.clock(value)
-	var sun := Sun.at(date, value)
+	var sun := lighting.solar_position(date, value)
 	_status.text = ("Sun %.1f° high, %s (%d°)" % [sun.elevation, Sun.compass(sun.azimuth), roundi(sun.azimuth)]
-			if sun.elevation > 0 else "Sun below the horizon") + " · city-level position, UTC+5"
+			if sun.elevation > 0 else "Sun below the horizon")
+	var offset := lighting.utc_offset_minutes
+	_status.text += " · UTC%s%s" % ["+" if offset >= 0 else "-", Sun.clock(absi(offset))]
 	lighting.set_time(date, value)
 
 func set_playing(on: bool) -> void:

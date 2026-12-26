@@ -1,0 +1,33 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://materials/hall_walnut.tres" id="walnut"]
+
+[sub_resource type="BoxMesh" id="rail"]
+material = ExtResource("walnut")
+size = Vector3(0.302, 0.012, 0.055)
+
+[sub_resource type="BoxMesh" id="end_cap"]
+material = ExtResource("walnut")
+size = Vector3(0.014, 0.138, 0.055)
+
+[sub_resource type="BoxMesh" id="access_panel"]
+material = ExtResource("walnut")
+size = Vector3(0.295, 0.134, 0.012)
+
+[node name="BedsideSocketCover" type="Node3D"]
+
+[node name="Top" type="MeshInstance3D" parent="."]
+position = Vector3(-0.051, 0.075, 0.0275)
+mesh = SubResource("rail")
+
+[node name="Bottom" type="MeshInstance3D" parent="."]
+position = Vector3(-0.051, -0.075, 0.0275)
+mesh = SubResource("rail")
+
+[node name="OuterEnd" type="MeshInstance3D" parent="."]
+position = Vector3(0.093, 0, 0.0275)
+mesh = SubResource("end_cap")
+
+[node name="RemovableFace" type="MeshInstance3D" parent="."]
+position = Vector3(-0.051, 0, 0.053)
+mesh = SubResource("access_panel")

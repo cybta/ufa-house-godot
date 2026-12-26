@@ -66,6 +66,7 @@
 [ext_resource type="Script" path="res://scripts/garden.gd" id="garden_script"]
 [ext_resource type="PackedScene" path="res://models/generated/garden.glb" id="garden_mesh"]
 [ext_resource type="PackedScene" path="res://scenes/bmw_e21.tscn" id="car_e21"]
+[ext_resource type="PackedScene" path="res://scenes/rav4_xa50.tscn" id="car_rav4"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_1v6qk"]
 shader = ExtResource("3_1v6qk")
@@ -219,6 +220,7 @@ shader = ExtResource("52_wvlrk")
 
 [node name="Main" type="Node3D" unique_id=1555415529]
 script = ExtResource("1_ids8r")
+tv_photo_directory = "res://textures/tv/saad"
 
 [node name="Lighting" type="Node3D" parent="." unique_id=1427995947]
 script = ExtResource("2_dnhof")
@@ -331,11 +333,11 @@ transform = Transform3D(-4.371139e-08, 1, 0, 4.371139e-08, 1.9106855e-15, 1, 1, 
 [node name="Guest Comode-socket" parent="Fixed" unique_id=1835898156 instance=ExtResource("13_152kg")]
 transform = Transform3D(-4.371139e-08, -1, 0, -4.371139e-08, 1.9106855e-15, 1, -1, 4.371139e-08, -4.371139e-08, -7.1, 1.6, 7.4)
 
-[node name="Guest socket 1" parent="Fixed" unique_id=721134643 instance=ExtResource("15_y57op")]
-transform = Transform3D(-4.371139e-08, 1, 0, 4.371139e-08, 1.9106855e-15, 1, 1, 4.371139e-08, -4.371139e-08, -10.8, 0.91, 6.5)
+[node name="Guest socket 1" parent="Fixed" unique_id=721134643 instance=ExtResource("16_mlv25")]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -10.65, 1.25, 6.15)
 
-[node name="Guest socket 2" parent="Fixed" unique_id=49454440 instance=ExtResource("15_y57op")]
-transform = Transform3D(-4.371139e-08, 1, 0, 4.371139e-08, 1.9106855e-15, 1, 1, 4.371139e-08, -4.371139e-08, -10.8, 0.91, 8.5)
+[node name="Guest socket 2" parent="Fixed" unique_id=49454440 instance=ExtResource("16_mlv25")]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -8.3, 1.25, 6.15)
 
 [node name="Desk Sockets" parent="Fixed" unique_id=607472082 instance=ExtResource("17_a82wo")]
 transform = Transform3D(-1, 8.742278e-08, 0, 3.821371e-15, 4.371139e-08, 1, 8.742278e-08, 1, -4.371139e-08, -5.2, 4.1, 6.65)
@@ -564,6 +566,9 @@ script = ExtResource("garden_script")
 
 [node name="BMW_E21" parent="." instance=ExtResource("car_e21")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -1.88, 0.02, 14.19)
+
+[node name="Toyota_RAV4" parent="." instance=ExtResource("car_rav4")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -1.88, 0.048, 11.55)
 
 [node name="WindowCollision" type="StaticBody3D" parent="." unique_id=56401833]
 

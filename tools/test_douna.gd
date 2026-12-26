@@ -29,7 +29,15 @@ func run() -> void:
 			assert(home.get_node("Lighting/Sky3D") != null)
 			assert(home.get_node("Walls").settings_key == "walls")
 		var tools: Tools = home.get_node("Tools")
-		tools.toggle_menu()
+		var tab := InputEventKey.new()
+		tab.keycode = KEY_TAB
+		tab.physical_keycode = KEY_TAB
+		tab.pressed = true
+		root.push_input(tab)
+		assert(tools._menu != null, "Tab should open house tools")
+		root.push_input(tab)
+		assert(tools._menu == null, "Tab should close house tools")
+		root.push_input(tab)
 		var buttons := tools._menu.find_children("*", "Button", true, false)
 		var back: Button = buttons.filter(func(b: Button) -> bool: return b.text == "Choose another home")[0]
 		back.pressed.emit()
@@ -74,9 +82,9 @@ func check_apartment(home: Node) -> bool:
 	assert(walls.finish_of("LivingNorth") == "paint-sage")
 	walls.wear("LivingNorth", saved)
 	home.set_floor("dark")
-	assert(home._floor.albedo_color != Color.WHITE)
+	assert(home.finishes.floor_material.albedo_color != Color.WHITE)
 	home.set_floor("light")
-	assert(home._floor.albedo_color == Color.WHITE)
+	assert(home.finishes.floor_material.albedo_color == Color.WHITE)
 	home.set_lamps(false)
 	assert(not home.lamp_lights.visible)
 	home.set_lamps(true)

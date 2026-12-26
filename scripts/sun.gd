@@ -10,10 +10,11 @@ const PLAN_NORTH := 17.0 # true bearing of the plan's "up" (-z)
 const COMPASS := ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW"]
 
 ## Returns {elevation (with refraction), geometric, azimuth} in degrees.
-static func at(date: Dictionary, minutes: float) -> Dictionary:
+static func at(date: Dictionary, minutes: float, site_lat := LAT, site_lon := LON,
+		utc_offset_minutes := UTC_OFFSET_MIN) -> Dictionary:
 	var midnight := Time.get_unix_time_from_datetime_dict({"year": date.year, "month": date.month, "day": date.day,
 			"hour": 0, "minute": 0, "second": 0})
-	var utc := float(midnight) + (minutes - UTC_OFFSET_MIN) * 60.0
+	var utc := float(midnight) + (minutes - utc_offset_minutes) * 60.0
 	var jc := (utc / 86400.0 + 2440587.5 - 2451545.0) / 36525.0
 	var l0 := deg_to_rad(fposmod(280.46646 + jc * (36000.76983 + jc * 0.0003032), 360.0))
 	var m := deg_to_rad(357.52911 + jc * (35999.05029 - 0.0001537 * jc))
@@ -28,9 +29,9 @@ static func at(date: Dictionary, minutes: float) -> Dictionary:
 	var y := pow(tan(obliquity / 2.0), 2)
 	var eq_time := 4.0 * rad_to_deg(y * sin(2 * l0) - 2 * e * sin(m) + 4 * e * y * sin(m) * cos(2 * l0)
 			- 0.5 * y * y * sin(4 * l0) - 1.25 * e * e * sin(2 * m))
-	var solar_time := fposmod(fposmod(utc, 86400.0) / 60.0 + eq_time + 4.0 * LON, 1440.0)
+	var solar_time := fposmod(fposmod(utc, 86400.0) / 60.0 + eq_time + 4.0 * site_lon, 1440.0)
 	var hour_angle := solar_time / 4.0 - 180.0
-	var lat := deg_to_rad(LAT)
+	var lat := deg_to_rad(site_lat)
 	var zenith := acos(clampf(sin(lat) * sin(declination)
 			+ cos(lat) * cos(declination) * cos(deg_to_rad(hour_angle)), -1, 1))
 	var geometric := 90.0 - rad_to_deg(zenith)
@@ -50,12 +51,13 @@ static func refraction(g: float) -> float:
 	return -20.772 / t
 
 ## Sunrise and sunset in minutes after midnight (NAN if none).
-static func day(date: Dictionary) -> Dictionary:
+static func day(date: Dictionary, site_lat := LAT, site_lon := LON,
+		utc_offset_minutes := UTC_OFFSET_MIN) -> Dictionary:
 	const HORIZON := -0.833 # upper limb, with refraction
 	var result := {"rise": NAN, "set": NAN}
-	var previous: float = at(date, 0).geometric
+	var previous: float = at(date, 0, site_lat, site_lon, utc_offset_minutes).geometric
 	for minute in range(1, 1441):
-		var now: float = at(date, minute).geometric
+		var now: float = at(date, minute, site_lat, site_lon, utc_offset_minutes).geometric
 		if previous < HORIZON and now >= HORIZON and is_nan(result.rise):
 			result.rise = minute - 1 + (HORIZON - previous) / (now - previous)
 		if previous >= HORIZON and now < HORIZON:
@@ -70,8 +72,8 @@ static func direction(sun: Dictionary) -> Vector3:
 	return Vector3(sin(bearing) * cos(elevation), sin(elevation), -cos(bearing) * cos(elevation))
 
 ## Current date and time at the site: {year, month, day, minutes, seconds}.
-static func now() -> Dictionary:
-	var t := Time.get_datetime_dict_from_unix_time(int(Time.get_unix_time_from_system()) + UTC_OFFSET_MIN * 60)
+static func now(utc_offset_minutes := UTC_OFFSET_MIN) -> Dictionary:
+	var t := Time.get_datetime_dict_from_unix_time(int(Time.get_unix_time_from_system()) + utc_offset_minutes * 60)
 	return {"year": t.year, "month": t.month, "day": t.day, "minutes": t.hour * 60 + t.minute, "seconds": t.second}
 
 static func clock(minutes: float) -> String:

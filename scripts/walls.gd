@@ -104,12 +104,14 @@ func remove_paper(finish: String) -> void:
 	save()
 	highlight("" if highlighted == finish else highlighted)
 
-func save() -> void:
-	var choices := {}
+func choices() -> Dictionary:
+	var result := {}
 	for wall: String in _walls:
-		if _walls[wall].finish != ORIGINAL:
-			choices[wall] = _walls[wall].finish
-	Settings.write(settings_key, JSON.stringify(choices))
+		result[wall] = _walls[wall].finish
+	return result
+
+func save() -> void:
+	Settings.write(settings_key, JSON.stringify(choices()))
 
 ## finish -> {inside, facade} in m2, in the order of the finish list
 func usage() -> Dictionary:

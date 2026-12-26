@@ -429,7 +429,10 @@ func balcony(parent: Node, points: Array) -> void:
 				Vector3(size.x,0.034,0.16), graphite).rotation.y = panel.rotation.y
 
 func add_lighting() -> void:
-	var controller := add(Lighting.new(), "Lighting")
+	var controller: Lighting = add(Lighting.new(), "Lighting")
+	controller.latitude = 55.753113
+	controller.longitude = 37.884673
+	controller.utc_offset_minutes = 180
 	var world: WorldEnvironment = add(WorldEnvironment.new(), "WorldEnvironment", controller)
 	var env := Environment.new()
 	env.background_mode = Environment.BG_COLOR
@@ -491,6 +494,8 @@ func living_room() -> void:
 			_:
 				continue
 		add_model(model, furniture)
+		if item.name == "diningSet":
+			furniture.get_node("diningSet").set_meta("seat_from_open_side", true)
 	var artwork := finish("Hill study", "#ffffff")
 	artwork.albedo_texture = load("res://textures/hall/paintings.png")
 	box(furniture, "Frame", Vector3(8.44,1.58,0.022), Vector3(1.88,1.26,0.044), timber)

@@ -16,7 +16,7 @@ def finish(key, rgb, metallic=0, rough=.5, alpha=1):
     m.use_backface_culling = False
     finishes[key] = m
 
-finish('paint','c3c5c6',.06,.76)
+finish('paint','999999',.06,.76)
 finish('chrome','d9dee4',.86,.19)
 finish('alloy','b5b4ac',.72,.29)
 finish('rubber','232426',0,.82)

@@ -1,0 +1,36 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://models/generated/rav4_xa50.glb" id="1_car"]
+[ext_resource type="Script" path="res://scripts/rav4_xa50.gd" id="2_lods"]
+[ext_resource type="Shader" path="res://shaders/e21_contact.gdshader" id="3_contact"]
+
+[sub_resource type="ShaderMaterial" id="occlusion"]
+shader = ExtResource("3_contact")
+
+[sub_resource type="PlaneMesh" id="shadow"]
+material = SubResource("occlusion")
+size = Vector2(2.75, 5.35)
+
+[sub_resource type="BoxShape3D" id="body"]
+size = Vector3(1.84, 0.81, 4.58)
+
+[sub_resource type="BoxShape3D" id="cabin"]
+size = Vector3(1.58, 0.58, 3.06)
+
+[node name="Toyota_RAV4" type="StaticBody3D"]
+script = ExtResource("2_lods")
+
+[node name="Model" parent="." instance=ExtResource("1_car")]
+
+[node name="Contact" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.0015, 0)
+cast_shadow = 0
+mesh = SubResource("shadow")
+
+[node name="Body" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.55, -0.035)
+shape = SubResource("body")
+
+[node name="Cabin" type="CollisionShape3D" parent="."]
+position = Vector3(0, 1.25, -0.29)
+shape = SubResource("cabin")

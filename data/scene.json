@@ -301,30 +301,30 @@
   },
   {
    "name": "Guest socket 1",
-   "model": "/3dmodels/sockets/socket-socket.glb",
+   "model": "/3dmodels/sockets/single-socket.glb",
    "position": [
-    -10.8,
-    0.91,
-    6.5
+    -10.65,
+    1.25,
+    6.15
    ],
    "rotation": [
-    -1.5707963267948966,
+    1.5707963267948966,
     0,
-    -1.5707963267948966
+    0
    ]
   },
   {
    "name": "Guest socket 2",
-   "model": "/3dmodels/sockets/socket-socket.glb",
+   "model": "/3dmodels/sockets/single-socket.glb",
    "position": [
-    -10.8,
-    0.91,
-    8.5
+    -8.3,
+    1.25,
+    6.15
    ],
    "rotation": [
-    -1.5707963267948966,
+    1.5707963267948966,
     0,
-    -1.5707963267948966
+    0
    ]
   },
   {

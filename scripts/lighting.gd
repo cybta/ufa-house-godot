@@ -1,8 +1,8 @@
 class_name Lighting
 extends Node3D
-## Daylight for a date and time in Ufa. Sky3D draws the sky, moon, stars and clouds; the sun's
+## Daylight for the house's location. Sky3D draws the sky, moon, stars and clouds; the sun's
 ## position comes from Sun, which also knows how the plan is turned from north.
-## The game follows the real time in Ufa until another time is chosen.
+## The game follows the house's local time until another time is chosen.
 
 # Fixed times for videos and for the pictures compared with the web app
 const DAY := {"year": 2026, "month": 5, "day": 10, "minutes": 684} # sun 47 degrees up, south-east
@@ -22,6 +22,10 @@ const NIGHT_BOUNCE := Color("#5a5048")
 const DAY_AMBIENT := 1.0
 const NIGHT_AMBIENT := 0.35
 
+@export var latitude := Sun.LAT
+@export var longitude := Sun.LON
+@export var utc_offset_minutes := Sun.UTC_OFFSET_MIN
+
 var live := true
 var elevation := 0.0 # of the sun, degrees
 
@@ -33,6 +37,10 @@ var _since_update := 0.0
 @onready var environment: Environment = sky.environment if sky else $WorldEnvironment.environment
 
 func _ready() -> void:
+	if clock:
+		clock.latitude = deg_to_rad(latitude)
+		clock.longitude = deg_to_rad(longitude)
+		clock.utc = utc_offset_minutes / 60.0
 	go_live()
 
 func _process(delta: float) -> void:
@@ -40,11 +48,11 @@ func _process(delta: float) -> void:
 	if live and _since_update >= LIVE_SECONDS:
 		go_live()
 
-## Follow the real date and time in Ufa.
+## Follow the real date and time at this house.
 func go_live() -> void:
 	live = true
 	_since_update = 0.0
-	var now := Sun.now()
+	var now := Sun.now(utc_offset_minutes)
 	use(now, now.minutes + now.seconds / 60.0)
 
 func set_time(date: Dictionary, minutes: float) -> void:
@@ -62,8 +70,11 @@ func toggle() -> void:
 	else:
 		go_live()
 
+func solar_position(date: Dictionary, minutes: float) -> Dictionary:
+	return Sun.at(date, minutes, latitude, longitude, utc_offset_minutes)
+
 func use(date: Dictionary, minutes: float) -> void:
-	var sun := Sun.at(date, minutes)
+	var sun := solar_position(date, minutes)
 	elevation = sun.elevation
 	var daylight := smoothstep(-6.0, 8.0, elevation)
 	if sky:

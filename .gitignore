@@ -1,3 +1,5 @@
 .godot/
 /captures/
+/installer/Output/
+/installer/build/
 ref
